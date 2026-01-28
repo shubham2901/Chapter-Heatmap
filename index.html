@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Home Weak Topics List Variant 2</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0A0A0A",
+                        "card-dark": "#1C1C1E",
+                        "pill-dark": "#2C2C2E",
+                        "weak-red": "#FF4D4D",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "16px",
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: max(884px, 100dvh);
+        }
+        .ios-status-bar {
+            height: 44px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .gradient-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+        .mini-card-glow {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4), 0 0 4px rgba(255, 255, 255, 0.05);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-white min-h-screen flex flex-col">
+    <div
+        class="ios-status-bar flex justify-between items-center px-6 pt-2 sticky top-0 bg-background-light dark:bg-background-dark z-50">
+        <span class="text-sm font-semibold">9:41</span>
+        <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span>
+            <span class="material-symbols-outlined text-[18px]">wifi</span>
+            <span class="material-symbols-outlined text-[18px]">battery_full</span>
+        </div>
+    </div>
+    <header class="px-5 py-4 flex flex-col gap-3">
+        <div class="flex justify-between items-start">
+            <div class="flex flex-wrap gap-2">
+                <span
+                    class="bg-pill-dark text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">11th</span>
+                <span class="bg-pill-dark text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">JEE
+                    ADV</span>
+                <span
+                    class="bg-pill-dark text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">LIVE</span>
+            </div>
+            <div class="flex gap-4 items-center">
+                <span class="material-symbols-outlined text-white">notifications</span>
+                <span class="material-symbols-outlined text-white">account_circle</span>
+            </div>
+        </div>
+        <button class="flex items-center text-primary text-sm font-semibold">
+            Change course <span class="material-symbols-outlined text-sm ml-1">chevron_right</span>
+        </button>
+    </header>
+    <main class="flex-1 px-5 pb-24 overflow-y-auto hide-scrollbar space-y-8">
+        <section>
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Schedule</h2>
+                <button class="w-8 h-8 bg-pill-dark flex items-center justify-center rounded-full">
+                    <span class="material-symbols-outlined text-sm">calendar_month</span>
+                </button>
+            </div>
+            <div class="flex gap-2 mb-4 overflow-x-auto hide-scrollbar">
+                <button
+                    class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap">Today</button>
+                <button
+                    class="bg-pill-dark text-white px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap">Tomorrow</button>
+                <button class="bg-pill-dark text-white px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap">Day
+                    after</button>
+            </div>
+            <div class="relative w-full overflow-hidden bg-card-dark rounded-3xl p-4 border border-white/5">
+                <div class="aspect-video rounded-2xl overflow-hidden mb-4 bg-blue-600">
+                    <img alt="Current electricity circuit illustration" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqLkq_PsmMg4o01CHtHPtg181O5bz6-qM3DvBjREJZ6mw0Zdwss40tvFUWWjKwgSx3hLKh67wE34uQKqq6VgQ7UIhK-ZrEaAIACHldjRsZH3lqILfmMbB9bvkmjIliNcwl6bO8YxlDatIreYxiHGXU1BiO9hds_U-fSkAesFXZz-h4FXxvIU0B3aCkSB-PTQJM1c9wGrAdR8CYElr384zHGP70-2bl-8HxVgbIP7ZYZ4y-Dxqc6hBElMCEYtaLP-Lq4kexgNTy1_g" />
+                </div>
+                <h3 class="text-lg font-bold mb-1">Current electricity</h3>
+                <p class="text-gray-400 text-sm mb-4">Started at 05:00 PM</p>
+                <button
+                    class="w-full py-3 border border-primary text-white rounded-full text-sm font-semibold hover:bg-primary/10 transition-colors">
+                    View details
+                </button>
+            </div>
+        </section>
+        <section>
+            <div class="flex justify-between items-center mb-4">
+               <h2 class="text-xl font-bold">Chapter Heatmap</h2>
+               <a href="proficiency-grid.html"
+                   class="px-3 py-1.5 border border-primary/40 rounded-full text-primary text-xs font-bold uppercase tracking-tight hover:bg-primary/10 transition-colors">
+                   View all
+               </a>
+            </div>
+            <div class="gradient-card rounded-[2rem] p-5 border border-white/10 space-y-3 shadow-2xl">
+                <div
+                    class="mini-card-glow bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-1.5 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-white font-semibold text-[15px] leading-tight">Rotational Motion</span>
+                        </div>
+                        <div class="w-16 h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="bg-weak-red h-full w-[32%]"></div>
+                        </div>
+                    </div>
+                    <span class="text-weak-red font-black text-2xl tracking-tighter whitespace-nowrap">32%</span>
+                </div>
+                <div
+                    class="mini-card-glow bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-1.5 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-white font-semibold text-[15px] leading-tight">Thermodynamics</span>
+                        </div>
+                        <div class="w-16 h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="bg-weak-red h-full w-[45%]"></div>
+                        </div>
+                    </div>
+                    <span class="text-weak-red font-black text-2xl tracking-tighter whitespace-nowrap">45%</span>
+                </div>
+                <div
+                    class="mini-card-glow bg-white/[0.08] backdrop-blur-md rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-1.5 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-white font-semibold text-[15px] leading-tight">Organic:
+                                Hydrocarbons</span>
+                        </div>
+                        <div class="w-16 h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="bg-weak-red h-full w-[28%]"></div>
+                        </div>
+                    </div>
+                    <span class="text-weak-red font-black text-2xl tracking-tighter whitespace-nowrap">28%</span>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2 class="text-xl font-bold mb-4">Upcoming tests</h2>
+            <div class="bg-card-dark rounded-3xl p-4 flex gap-4 items-stretch border border-white/5">
+                <div
+                    class="w-20 h-24 bg-indigo-900/40 rounded-2xl flex flex-col items-center justify-center border border-indigo-500/20 flex-shrink-0">
+                    <span class="text-white font-bold text-lg leading-tight">12 Oct</span>
+                    <div
+                        class="mt-2 bg-blue-600 text-[10px] font-bold px-2 py-0.5 rounded text-white uppercase tracking-tighter">
+                        Centre</div>
+                </div>
+                <div class="flex-1 flex flex-col justify-center">
+                    <h3 class="text-lg font-bold mb-1">Major test 1</h3>
+                    <p class="text-gray-400 text-xs">12:00PM - 3:00PM</p>
+                    <div class="flex items-center text-gray-400 text-xs mt-1">
+                        <span class="material-symbols-outlined text-sm mr-1">location_on</span>
+                        Jayanagar centre
+                    </div>
+                    <button class="text-primary text-xs font-bold mt-2 flex items-center">
+                        View details <span class="material-symbols-outlined text-[14px] ml-1">play_arrow</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav
+        class="fixed bottom-0 w-full bg-[#121212]/95 backdrop-blur-md border-t border-white/5 px-6 pt-3 pb-6 flex justify-between items-center z-50">
+        <div class="flex flex-col items-center gap-1 group cursor-pointer">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">home</span>
+            <span class="text-[10px] text-primary font-bold">Home</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 group cursor-pointer opacity-50">
+            <span class="material-symbols-outlined text-white">menu_book</span>
+            <span class="text-[10px] text-white">Study</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 group cursor-pointer opacity-50">
+            <span class="material-symbols-outlined text-white">chat_bubble</span>
+            <span class="text-[10px] text-white">Doubts</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 group cursor-pointer opacity-50">
+            <span class="material-symbols-outlined text-white">quiz</span>
+            <span class="text-[10px] text-white">Tests</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 group cursor-pointer opacity-50">
+            <span class="material-symbols-outlined text-white">star</span>
+            <span class="text-[10px] text-white">Break</span>
+        </div>
+    </nav>
+
+</body>
+
+</html>

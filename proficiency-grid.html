@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Preparation Roadmap</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#0A0A0A",
+                        "card-dark": "#1C1C1E",
+                        "pill-dark": "#2C2C2E",
+                        "weak-red": "#FF4D4D",
+                        success: "#0bda5e",
+                        danger: "#fa6238",
+                        "neutral-tile": "#2d3545"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "16px",
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: max(884px, 100dvh);
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .bottom-sheet-overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+
+        .bottom-sheet-visible .bottom-sheet-overlay {
+            display: block;
+        }
+
+        .bottom-sheet-visible .bottom-sheet-content {
+            transform: translateY(0);
+        }
+
+        .bottom-sheet-overlay {
+            display: none;
+        }
+
+        .bottom-sheet-content {
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+        }
+
+        .topic-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .topic-card:hover {
+            transform: scale(1.05);
+        }
+
+        .topic-card:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-white min-h-screen flex flex-col">
+    <!-- Header -->
+    <header
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 px-5 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="window.history.back()"
+                    class="flex items-center justify-center p-2 -ml-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-full transition">
+                    <span class="material-symbols-outlined">arrow_back_ios_new</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-lg font-bold">Proficiency Grid</h1>
+                    <div class="group relative">
+                        <button class="flex items-center justify-center w-5 h-5 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700 transition text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+                            <span class="material-symbols-outlined text-sm">info</span>
+                        </button>
+                        <div class="invisible group-hover:visible absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-2 bg-gray-900 dark:bg-gray-950 text-white dark:text-gray-100 text-xs rounded-lg whitespace-nowrap pointer-events-none shadow-lg z-50 border border-gray-700 dark:border-gray-800">
+                            The heatmap changes based on your performance in tests
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openFilterSheet()"
+                    class="flex items-center justify-center p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-full transition">
+                    <span class="material-symbols-outlined">tune</span>
+                </button>
+                <button
+                    class="flex items-center justify-center p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-full transition">
+                    <span class="material-symbols-outlined">insights</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-5 pb-32 overflow-y-auto no-scrollbar">
+        <!-- Predicted Score Section -->
+        <div class="flex flex-col items-center justify-center py-8 bg-gradient-to-b from-primary/10 to-transparent">
+            <p class="text-gray-500 dark:text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-1">Predicted
+                Score</p>
+            <h2 class="text-6xl font-black text-primary tracking-tighter">184<span
+                    class="text-2xl text-gray-400 font-medium tracking-normal ml-1">/300</span></h2>
+            <p class="mt-2 text-[11px] text-gray-400 font-medium">Based on 2024 exam</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="flex gap-3 mb-6 mt-6">
+            <button onclick="filterByCategory('weak')"
+                class="filter-stat-card flex-1 rounded-2xl p-4 bg-danger/10 border border-danger/20 cursor-pointer transition-all hover:shadow-lg hover:shadow-danger/20 active:scale-[0.98]"
+                data-category="weak">
+                <p class="text-danger text-[10px] font-bold uppercase tracking-wider">Weak (&lt;40%)</p>
+                <p class="text-2xl font-black mt-1">18</p>
+            </button>
+            <button onclick="filterByCategory('mid')"
+                class="filter-stat-card flex-1 rounded-2xl p-4 bg-gray-500/10 border border-gray-500/20 cursor-pointer transition-all hover:shadow-lg hover:shadow-gray-500/20 active:scale-[0.98]"
+                data-category="mid">
+                <p class="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Mid (40-75%)</p>
+                <p class="text-2xl font-black mt-1">24</p>
+            </button>
+            <button onclick="filterByCategory('strong')"
+                class="filter-stat-card flex-1 rounded-2xl p-4 bg-success/10 border border-success/20 cursor-pointer transition-all hover:shadow-lg hover:shadow-success/20 active:scale-[0.98]"
+                data-category="strong">
+                <p class="text-success text-[10px] font-bold uppercase tracking-wider">Strong (&gt;75%)</p>
+                <p class="text-2xl font-black mt-1">18</p>
+            </button>
+        </div>
+
+        <!-- Subject Sections -->
+        <div class="space-y-10">
+            <!-- Mathematics -->
+            <div>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-sm font-black text-white uppercase tracking-widest">Mathematics</h3>
+                    <span class="text-xs font-bold text-gray-400 bg-gray-800 px-2 py-0.5 rounded">Avg: 54%</span>
+                </div>
+                <div class="heatmap-grid">
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Calculus" data-score="12">
+                        <span class="text-[8px] font-bold text-danger/80">CAL</span><span
+                            class="text-xs font-black text-danger">12%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Trigonometry" data-score="24">
+                        <span class="text-[8px] font-bold text-danger/80">TRI</span><span
+                            class="text-xs font-black text-danger">24%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Progressions" data-score="31">
+                        <span class="text-[8px] font-bold text-danger/80">PRO</span><span
+                            class="text-xs font-black text-danger">31%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Vectors" data-score="35">
+                        <span class="text-[8px] font-bold text-danger/80">VEC</span><span
+                            class="text-xs font-black text-danger">35%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Geometry" data-score="38">
+                        <span class="text-[8px] font-bold text-danger/80">GEO</span><span
+                            class="text-xs font-black text-danger">38%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Logarithms" data-score="39">
+                        <span class="text-[8px] font-bold text-gray-500">LOG</span><span
+                            class="text-xs font-black text-gray-400">39%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Integration" data-score="42">
+                        <span class="text-[8px] font-bold text-gray-500">INT</span><span
+                            class="text-xs font-black text-gray-400">42%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Differentiation" data-score="45">
+                        <span class="text-[8px] font-bold text-gray-500">DIF</span><span
+                            class="text-xs font-black text-gray-400">45%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Algebra" data-score="48">
+                        <span class="text-[8px] font-bold text-gray-500">ALG</span><span
+                            class="text-xs font-black text-gray-400">48%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Matrices" data-score="52">
+                        <span class="text-[8px] font-bold text-gray-500">MAT</span><span
+                            class="text-xs font-black text-gray-400">52%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Set Theory" data-score="58">
+                        <span class="text-[8px] font-bold text-gray-500">SET</span><span
+                            class="text-xs font-black text-gray-400">58%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Relations" data-score="62">
+                        <span class="text-[8px] font-bold text-gray-500">REL</span><span
+                            class="text-xs font-black text-gray-400">62%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Functions" data-score="65">
+                        <span class="text-[8px] font-bold text-gray-500">FUN</span><span
+                            class="text-xs font-black text-gray-400">65%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Limits" data-score="70">
+                        <span class="text-[8px] font-bold text-gray-500">LIM</span><span
+                            class="text-xs font-black text-gray-400">70%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Continuity" data-score="74">
+                        <span class="text-[8px] font-bold text-gray-500">CON</span><span
+                            class="text-xs font-black text-gray-400">74%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Complex Numbers" data-score="78">
+                        <span class="text-[8px] font-bold text-success/80">COM</span><span
+                            class="text-xs font-black text-success">78%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Sequences" data-score="82">
+                        <span class="text-[8px] font-bold text-success/80">SEQ</span><span
+                            class="text-xs font-black text-success">82%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Binomial Expansion" data-score="88">
+                        <span class="text-[8px] font-bold text-success/80">BIN</span><span
+                            class="text-xs font-black text-success">88%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Statistics" data-score="92">
+                        <span class="text-[8px] font-bold text-success/80">STA</span><span
+                            class="text-xs font-black text-success">92%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Probability" data-score="96">
+                        <span class="text-[8px] font-bold text-success/80">PROB</span><span
+                            class="text-xs font-black text-success">96%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physics -->
+            <div>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-sm font-black text-white uppercase tracking-widest">Physics</h3>
+                    <span class="text-xs font-bold text-gray-400 bg-gray-800 px-2 py-0.5 rounded">Avg: 62%</span>
+                </div>
+                <div class="heatmap-grid">
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Kinematics" data-score="15">
+                        <span class="text-[8px] font-bold text-danger/80">KIN</span><span
+                            class="text-xs font-black text-danger">15%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Mechanics" data-score="28">
+                        <span class="text-[8px] font-bold text-danger/80">MCH</span><span
+                            class="text-xs font-black text-danger">28%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Magnetism" data-score="35">
+                        <span class="text-[8px] font-bold text-danger/80">MAG</span><span
+                            class="text-xs font-black text-danger">35%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Rotational Motion" data-score="38">
+                        <span class="text-[8px] font-bold text-danger/80">ROT</span><span
+                            class="text-xs font-black text-danger">38%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Optics" data-score="42">
+                        <span class="text-[8px] font-bold text-gray-500">OPT</span><span
+                            class="text-xs font-black text-gray-400">42%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Semiconductors" data-score="52">
+                        <span class="text-[8px] font-bold text-gray-500">SEM</span><span
+                            class="text-xs font-black text-gray-400">52%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Thermodynamics" data-score="55">
+                        <span class="text-[8px] font-bold text-gray-500">THM</span><span
+                            class="text-xs font-black text-gray-400">55%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Waves" data-score="58">
+                        <span class="text-[8px] font-bold text-gray-500">WAV</span><span
+                            class="text-xs font-black text-gray-400">58%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Electrostatics" data-score="60">
+                        <span class="text-[8px] font-bold text-gray-500">ELC</span><span
+                            class="text-xs font-black text-gray-400">60%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Gravitation" data-score="62">
+                        <span class="text-[8px] font-bold text-gray-500">GRA</span><span
+                            class="text-xs font-black text-gray-400">62%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Fluids" data-score="64">
+                        <span class="text-[8px] font-bold text-gray-500">FLU</span><span
+                            class="text-xs font-black text-gray-400">64%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Capillarity" data-score="66">
+                        <span class="text-[8px] font-bold text-gray-500">CAP</span><span
+                            class="text-xs font-black text-gray-400">66%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Solids & Elasticity" data-score="68">
+                        <span class="text-[8px] font-bold text-gray-500">SOL</span><span
+                            class="text-xs font-black text-gray-400">68%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Electromagnetic Induction" data-score="72">
+                        <span class="text-[8px] font-bold text-gray-500">EMI</span><span
+                            class="text-xs font-black text-gray-400">72%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Nuclear Physics" data-score="76">
+                        <span class="text-[8px] font-bold text-success/80">NUC</span><span
+                            class="text-xs font-black text-success">76%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Radiation" data-score="81">
+                        <span class="text-[8px] font-bold text-success/80">RAD</span><span
+                            class="text-xs font-black text-success">81%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Atomic Physics" data-score="85">
+                        <span class="text-[8px] font-bold text-success/80">ATMs</span><span
+                            class="text-xs font-black text-success">85%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Modern Physics" data-score="88">
+                        <span class="text-[8px] font-bold text-success/80">KGT</span><span
+                            class="text-xs font-black text-success">88%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Communication Systems" data-score="92">
+                        <span class="text-[8px] font-bold text-success/80">COM</span><span
+                            class="text-xs font-black text-success">92%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Physics Applications" data-score="95">
+                        <span class="text-[8px] font-bold text-success/80">PHY</span><span
+                            class="text-xs font-black text-success">95%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chemistry -->
+            <div>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-sm font-black text-white uppercase tracking-widest">Chemistry</h3>
+                    <span class="text-xs font-bold text-gray-400 bg-gray-800 px-2 py-0.5 rounded">Avg: 58%</span>
+                </div>
+                <div class="heatmap-grid">
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Inorganic Chemistry" data-score="18">
+                        <span class="text-[8px] font-bold text-danger/80">INO</span><span
+                            class="text-xs font-black text-danger">18%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Thermochemistry" data-score="24">
+                        <span class="text-[8px] font-bold text-danger/80">THE</span><span
+                            class="text-xs font-black text-danger">24%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Atomic Structure" data-score="31">
+                        <span class="text-[8px] font-bold text-danger/80">ATO</span><span
+                            class="text-xs font-black text-danger">31%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Solutions" data-score="34">
+                        <span class="text-[8px] font-bold text-danger/80">SOL</span><span
+                            class="text-xs font-black text-danger">34%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Electrochemistry" data-score="37">
+                        <span class="text-[8px] font-bold text-danger/80">ELC</span><span
+                            class="text-xs font-black text-danger">37%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-danger/20 border border-danger/40"
+                        data-topic="Surface Chemistry" data-score="39">
+                        <span class="text-[8px] font-bold text-danger/80">SUR</span><span
+                            class="text-xs font-black text-danger">39%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Physical Chemistry" data-score="45">
+                        <span class="text-[8px] font-bold text-gray-500">PHY</span><span
+                            class="text-xs font-black text-gray-400">45%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Gaseous State" data-score="48">
+                        <span class="text-[8px] font-bold text-gray-500">GAS</span><span
+                            class="text-xs font-black text-gray-400">48%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Biochemistry" data-score="52">
+                        <span class="text-[8px] font-bold text-gray-500">BIO</span><span
+                            class="text-xs font-black text-gray-400">52%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Chemical Kinetics" data-score="55">
+                        <span class="text-[8px] font-bold text-gray-500">KIN</span><span
+                            class="text-xs font-black text-gray-400">55%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Equilibrium" data-score="58">
+                        <span class="text-[8px] font-bold text-gray-500">EQL</span><span
+                            class="text-xs font-black text-gray-400">58%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Halogens" data-score="62">
+                        <span class="text-[8px] font-bold text-gray-500">HAL</span><span
+                            class="text-xs font-black text-gray-400">62%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-gray-700/40 border border-white/5"
+                        data-topic="Alcohols & Ethers" data-score="65">
+                        <span class="text-[8px] font-bold text-gray-500">ALC</span><span
+                            class="text-xs font-black text-gray-400">65%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Organic Chemistry" data-score="78">
+                        <span class="text-[8px] font-bold text-success/80">ORG</span><span
+                            class="text-xs font-black text-success">78%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Polymers" data-score="81">
+                        <span class="text-[8px] font-bold text-success/80">POL</span><span
+                            class="text-xs font-black text-success">81%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Environmental Chemistry" data-score="84">
+                        <span class="text-[8px] font-bold text-success/80">ENV</span><span
+                            class="text-xs font-black text-success">84%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="p-Block Elements" data-score="86">
+                        <span class="text-[8px] font-bold text-success/80">P-B</span><span
+                            class="text-xs font-black text-success">86%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="s-Block Elements" data-score="89">
+                        <span class="text-[8px] font-bold text-success/80">S-B</span><span
+                            class="text-xs font-black text-success">89%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="d & f Block Elements" data-score="92">
+                        <span class="text-[8px] font-bold text-success/80">D-F</span><span
+                            class="text-xs font-black text-success">92%</span>
+                    </div>
+                    <div class="topic-card aspect-square rounded flex flex-col items-center justify-center bg-success/20 border border-success/40"
+                        data-topic="Coordination Chemistry" data-score="96">
+                        <span class="text-[8px] font-bold text-success/80">COR</span><span
+                            class="text-xs font-black text-success">96%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav
+        class="fixed bottom-0 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 px-6 pt-3 pb-6 z-10">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <button onclick="window.location.href='index.html'"
+                class="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition">
+                <span class="material-symbols-outlined">home</span>
+                <span class="text-[10px] font-medium">Home</span>
+            </button>
+            <button class="flex flex-col items-center gap-1 text-primary">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">grid_view</span>
+                <span class="text-[10px] font-bold">Heatmap</span>
+            </button>
+            <button
+                class="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition">
+                <span class="material-symbols-outlined">monitoring</span>
+                <span class="text-[10px] font-medium">Tests</span>
+            </button>
+            <button
+                class="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition">
+                <span class="material-symbols-outlined">person</span>
+                <span class="text-[10px] font-medium">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Filter Bottom Sheet -->
+    <div id="filterSheetContainer" class="fixed inset-0 z-40 pointer-events-none">
+        <div id="filterSheetOverlay" class="bottom-sheet-overlay backdrop-blur-sm fixed inset-0 pointer-events-auto">
+        </div>
+        <div id="filterSheetContent"
+            class="bottom-sheet-content fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-card-dark rounded-t-3xl pointer-events-auto">
+            <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mt-3 mb-6"></div>
+            <div class="px-6 pb-10">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl font-extrabold tracking-tight">Refine Heatmap</h2>
+                    <button onclick="resetFilters()"
+                        class="text-primary text-sm font-bold active:opacity-60">Reset</button>
+                </div>
+
+                <div class="flex p-1.5 bg-gray-100 dark:bg-gray-800/80 rounded-2xl mb-8">
+                    <button onclick="switchFilterTab('date')"
+                        class="flex-1 py-2.5 text-xs font-bold bg-white dark:bg-gray-700 rounded-xl shadow-md text-gray-900 dark:text-white transition-all filter-tab-btn active"
+                        data-tab="date">
+                        By Date Range
+                    </button>
+                    <button onclick="switchFilterTab('tests')"
+                        class="flex-1 py-2.5 text-xs font-bold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors filter-tab-btn"
+                        data-tab="tests">
+                        Select Tests
+                    </button>
+                </div>
+
+                <div id="dateFilterTab" class="filter-tab-content space-y-8">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Start
+                                Date</label>
+                            <div class="relative group">
+                                <input id="startDate"
+                                    class="w-full bg-gray-50 dark:bg-gray-800/50 border-none rounded-2xl py-4 pl-4 pr-10 text-sm font-semibold text-gray-900 dark:text-white focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer"
+                                    readonly type="text" value="01 Oct 2024" />
+                                <span
+                                    class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl pointer-events-none group-hover:text-primary transition-colors">calendar_today</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">End
+                                Date</label>
+                            <div class="relative group">
+                                <input id="endDate"
+                                    class="w-full bg-gray-50 dark:bg-gray-800/50 border-none rounded-2xl py-4 pl-4 pr-10 text-sm font-semibold text-gray-900 dark:text-white focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer"
+                                    readonly type="text" value="31 Oct 2024" />
+                                <span
+                                    class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xl pointer-events-none group-hover:text-primary transition-colors">calendar_today</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1 mb-3">Quick Range
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setDateRange(7)"
+                                class="px-5 py-2.5 rounded-full text-xs font-bold border border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                Last 7 Days
+                            </button>
+                            <button onclick="setDateRange(30)"
+                                class="px-5 py-2.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                                Last 30 Days
+                            </button>
+                            <button onclick="setDateRange(90)"
+                                class="px-5 py-2.5 rounded-full text-xs font-bold border border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                Last 3 Months
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="testsFilterTab"
+                    class="filter-tab-content hidden max-h-[45vh] overflow-y-auto no-scrollbar pb-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Recent Tests
+                                (Last 10)</span>
+                            <button onclick="toggleAllTests()" class="text-[11px] font-bold text-primary">Deselect
+                                All</button>
+                        </div>
+                        <div class="space-y-3">
+                            <label
+                                class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 transition-all active:scale-[0.98]">
+                                <input checked
+                                    class="w-5 h-5 rounded border-gray-300 dark:border-gray-700 text-primary focus:ring-primary bg-transparent test-checkbox"
+                                    type="checkbox" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Full Syllabus Mock #12</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[11px] text-gray-500">24 Oct 2024</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+                                        <span class="text-[11px] text-gray-500">300 Marks</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label
+                                class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 transition-all active:scale-[0.98]">
+                                <input checked
+                                    class="w-5 h-5 rounded border-gray-300 dark:border-gray-700 text-primary focus:ring-primary bg-transparent test-checkbox"
+                                    type="checkbox" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Physics Unit Test - Optics</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[11px] text-gray-500">20 Oct 2024</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+                                        <span class="text-[11px] text-gray-500">120 Marks</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label
+                                class="flex items-center gap-4 p-4 rounded-2xl border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.98]">
+                                <input
+                                    class="w-5 h-5 rounded border-gray-300 dark:border-gray-700 text-primary focus:ring-primary bg-transparent test-checkbox"
+                                    type="checkbox" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Chemistry Organic Review</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[11px] text-gray-500">18 Oct 2024</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+                                        <span class="text-[11px] text-gray-500">100 Marks</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label
+                                class="flex items-center gap-4 p-4 rounded-2xl border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.98]">
+                                <input
+                                    class="w-5 h-5 rounded border-gray-300 dark:border-gray-700 text-primary focus:ring-primary bg-transparent test-checkbox"
+                                    type="checkbox" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Maths Chapter Test - Calculus</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[11px] text-gray-500">15 Oct 2024</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+                                        <span class="text-[11px] text-gray-500">100 Marks</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label
+                                class="flex items-center gap-4 p-4 rounded-2xl border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.98]">
+                                <input
+                                    class="w-5 h-5 rounded border-gray-300 dark:border-gray-700 text-primary focus:ring-primary bg-transparent test-checkbox"
+                                    type="checkbox" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Weekend Revision Test #8</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[11px] text-gray-500">12 Oct 2024</span>
+                                        <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+                                        <span class="text-[11px] text-gray-500">180 Marks</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                    <button onclick="applyFilters()"
+                        class="w-full py-4 bg-primary text-white font-bold rounded-2xl shadow-xl shadow-primary/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 h-14">
+                        Apply Filters
+                        <span class="material-symbols-outlined text-xl">done_all</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic Bottom Sheet -->
+    <div id="bottomSheetContainer" class="fixed inset-0 z-50 pointer-events-none">
+        <div id="bottomSheetOverlay" class="bottom-sheet-overlay backdrop-blur-sm fixed inset-0 pointer-events-auto">
+        </div>
+        <div id="bottomSheetContent"
+            class="bottom-sheet-content fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-card-dark rounded-t-3xl pointer-events-auto">
+            <div class="w-10 h-1 bg-gray-300 dark:bg-gray-700 rounded-full mx-auto mt-3 mb-6"></div>
+            <div class="px-6 pb-10">
+                <div class="flex items-center justify-between mb-5">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="weightageTag"
+                                class="px-2 py-0.5 rounded-md bg-danger/20 text-danger text-[9px] font-extrabold uppercase tracking-wider">Low
+                                Weightage</span>
+                        </div>
+                        <h2 id="topicTitle" class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">
+                            Topic</h2>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div id="scoreBox"
+                            class="h-14 w-14 rounded-2xl bg-danger/10 border border-danger/20 flex items-center justify-center">
+                            <span id="scoreValue" class="text-xl font-black text-danger tracking-tighter">32%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <div
+                        class="p-3.5 rounded-2xl bg-gray-100 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700/50">
+                        <div class="flex items-center gap-1.5 mb-1 text-gray-500 dark:text-gray-400">
+                            <span class="material-symbols-outlined text-[14px]">edit_note</span>
+                            <p class="text-[9px] font-bold uppercase tracking-widest">Attempted</p>
+                        </div>
+                        <p id="attemptedValue" class="text-lg font-extrabold text-gray-900 dark:text-white">142 <span
+                                class="text-[10px] font-semibold text-gray-400">Qs</span></p>
+                    </div>
+                    <div
+                        class="p-3.5 rounded-2xl bg-gray-100 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-700/50">
+                        <div class="flex items-center gap-1.5 mb-1 text-gray-500 dark:text-gray-400">
+                            <span class="material-symbols-outlined text-[14px]">target</span>
+                            <p class="text-[9px] font-bold uppercase tracking-widest">Accuracy</p>
+                        </div>
+                        <p id="accuracyValue" class="text-lg font-extrabold text-gray-900 dark:text-white">41.5%</p>
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-[10px] font-bold text-gray-400/80 uppercase tracking-widest mb-3 ml-1">Concept
+                        Proficiency</h3>
+                    <div id="conceptsList" class="space-y-1.5">
+                        <!-- Concepts will be populated by JavaScript -->
+                    </div>
+                </div>
+                <button
+                    class="w-full h-14 rounded-2xl bg-primary text-white font-bold text-base flex items-center justify-center gap-2.5 hover:bg-primary/90 active:scale-[0.97] transition-all">
+                    <span class="material-symbols-outlined text-xl"
+                        style="font-variation-settings: 'FILL' 1">bolt</span>
+                    <span id="practiceText">Practice High Yield Questions</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Topic data
+        const topicData = {
+            'Calculus': { score: 12, attempted: 89, accuracy: 22.5, concepts: ['Limits', 'Differentiation', 'Integration', 'Taylor Series', 'L\'Hôpital\'s Rule'], proficiency: [45, 38, 12, 8, 15], weightage: 'critical' },
+            'Trigonometry': { score: 24, attempted: 112, accuracy: 28, concepts: ['Identities', 'Equations', 'Applications', 'Inverse Functions', 'Graphs'], proficiency: [45, 28, 20, 22, 24], weightage: 'high' },
+            'Progressions': { score: 31, attempted: 95, accuracy: 32, concepts: ['Arithmetic Series', 'Geometric Series', 'Summation', 'Convergence', 'Applications'], proficiency: [55, 38, 28, 21, 18], weightage: 'high' },
+            'Vectors': { score: 35, attempted: 78, accuracy: 35, concepts: ['Dot Product', 'Cross Product', '3D Geometry', 'Projections', 'Angles'], proficiency: [62, 38, 28, 32, 35], weightage: 'high' },
+            'Geometry': { score: 38, attempted: 88, accuracy: 38, concepts: ['Circles', 'Lines', 'Conic Sections', 'Transformations', 'Locus'], proficiency: [65, 42, 28, 35, 38], weightage: 'medium' },
+            'Logarithms': { score: 39, attempted: 102, accuracy: 39, concepts: ['Properties', 'Equations', 'Inequalities', 'Complex Logs', 'Applications'], proficiency: [68, 48, 32, 35, 39], weightage: 'medium' },
+            'Integration': { score: 42, attempted: 115, accuracy: 42, concepts: ['Substitution', 'Parts', 'Partial Fractions', 'Definite Integrals', 'Area'], proficiency: [72, 52, 38, 28, 42], weightage: 'medium' },
+            'Differentiation': { score: 45, attempted: 128, accuracy: 45, concepts: ['Power Rule', 'Chain Rule', 'Product Rule', 'Implicit', 'Applications'], proficiency: [75, 58, 48, 32, 45], weightage: 'medium' },
+            'Algebra': { score: 48, attempted: 135, accuracy: 48, concepts: ['Equations', 'Inequalities', 'Polynomials', 'Rational Functions', 'Quadratic'], proficiency: [78, 58, 48, 42, 48], weightage: 'medium' },
+            'Matrices': { score: 52, attempted: 142, accuracy: 52, concepts: ['Operations', 'Determinants', 'Inverses', 'Eigenvalues', 'Applications'], proficiency: [82, 62, 48, 45, 52], weightage: 'medium' },
+            'Set Theory': { score: 58, attempted: 148, accuracy: 58, concepts: ['Operations', 'Functions', 'Relations', 'Cardinality', 'Axioms'], proficiency: [85, 68, 58, 52, 58], weightage: 'low' },
+            'Relations': { score: 62, attempted: 155, accuracy: 62, concepts: ['Reflexive', 'Symmetric', 'Transitive', 'Equivalence', 'Ordering'], proficiency: [88, 72, 62, 58, 62], weightage: 'low' },
+            'Functions': { score: 65, attempted: 162, accuracy: 65, concepts: ['Composition', 'Inverse', 'Limits', 'Continuity', 'Derivatives'], proficiency: [88, 75, 65, 62, 65], weightage: 'low' },
+            'Limits': { score: 70, attempted: 172, accuracy: 70, concepts: ['Algebraic', 'Trigonometric', 'L\'Hôpital\'s', 'Squeeze', 'Infinity'], proficiency: [92, 78, 70, 68, 70], weightage: 'low' },
+            'Continuity': { score: 74, attempted: 185, accuracy: 74, concepts: ['Definitions', 'Theorems', 'Discontinuity', 'Uniform', 'Applications'], proficiency: [92, 82, 74, 72, 74], weightage: 'low' },
+            'Complex Numbers': { score: 78, attempted: 192, accuracy: 78, concepts: ['Arithmetic', 'Polar Form', 'De Moivre\'s', 'Roots', 'Applications'], proficiency: [92, 85, 78, 75, 78], weightage: 'low' },
+            'Sequences': { score: 82, attempted: 205, accuracy: 82, concepts: ['Arithmetic', 'Geometric', 'Convergence', 'Limits', 'Series'], proficiency: [95, 88, 82, 80, 82], weightage: 'low' },
+            'Binomial Expansion': { score: 88, attempted: 218, accuracy: 88, concepts: ['Pascal\'s Triangle', 'Combinations', 'General Term', 'Approximations', 'Identities'], proficiency: [95, 92, 88, 85, 88], weightage: 'low' },
+            'Statistics': { score: 92, attempted: 228, accuracy: 92, concepts: ['Mean', 'Median', 'Variance', 'Distribution', 'Probability'], proficiency: [96, 94, 92, 90, 92], weightage: 'low' },
+            'Probability': { score: 96, attempted: 235, accuracy: 96, concepts: ['Permutations', 'Combinations', 'Conditional', 'Bayes\'', 'Distribution'], proficiency: [98, 96, 96, 94, 96], weightage: 'low' },
+            'Kinematics': { score: 15, attempted: 65, accuracy: 15, concepts: ['Motion Equations', 'Projectile Motion', 'Relative Motion', 'Vectors', 'Graphs'], proficiency: [28, 15, 10, 18, 15], weightage: 'critical' },
+            'Mechanics': { score: 28, attempted: 92, accuracy: 28, concepts: ['Forces', 'Newton\'s Laws', 'Friction', 'Circular Motion', 'Energy'], proficiency: [35, 28, 22, 25, 28], weightage: 'high' },
+            'Magnetism': { score: 35, attempted: 78, accuracy: 35, concepts: ['Magnetic Field', 'Lorentz Force', 'Ampere\'s Law', 'Electromagnetic Induction', 'Transformers'], proficiency: [45, 35, 28, 32, 35], weightage: 'high' },
+            'Rotational Motion': { score: 38, attempted: 88, accuracy: 38, concepts: ['Torque', 'Angular Momentum', 'Moment of Inertia', 'Rolling Motion', 'Gyroscope'], proficiency: [48, 38, 32, 35, 38], weightage: 'high' },
+            'Optics': { score: 42, attempted: 105, accuracy: 42, concepts: ['Reflection', 'Refraction', 'Lenses', 'Interference', 'Diffraction'], proficiency: [55, 42, 38, 42, 42], weightage: 'medium' },
+            'Semiconductors': { score: 52, attempted: 142, accuracy: 52, concepts: ['Band Theory', 'Diodes', 'Transistors', 'Logic Gates', 'Amplifiers'], proficiency: [68, 52, 48, 52, 52], weightage: 'medium' },
+            'Thermodynamics': { score: 55, attempted: 155, accuracy: 55, concepts: ['Laws of Thermodynamics', 'Heat Transfer', 'Entropy', 'Ideal Gas', 'Cycles'], proficiency: [72, 55, 52, 58, 55], weightage: 'medium' },
+            'Waves': { score: 58, attempted: 168, accuracy: 58, concepts: ['Wave Equation', 'Sound Waves', 'Doppler Effect', 'Standing Waves', 'Wave Optics'], proficiency: [75, 58, 55, 62, 58], weightage: 'medium' },
+            'Electrostatics': { score: 60, attempted: 178, accuracy: 60, concepts: ['Coulomb\'s Law', 'Electric Field', 'Potential', 'Capacitors', 'Gauss Law'], proficiency: [78, 60, 58, 62, 60], weightage: 'medium' },
+            'Gravitation': { score: 62, attempted: 188, accuracy: 62, concepts: ['Newton\'s Law', 'Orbital Mechanics', 'Kepler\'s Laws', 'Potential Energy', 'Escape Velocity'], proficiency: [82, 62, 60, 65, 62], weightage: 'medium' },
+            'Fluids': { score: 64, attempted: 198, accuracy: 64, concepts: ['Pressure', 'Continuity', 'Bernoulli', 'Viscosity', 'Surface Tension'], proficiency: [82, 64, 62, 68, 64], weightage: 'medium' },
+            'Capillarity': { score: 66, attempted: 208, accuracy: 66, concepts: ['Surface Tension', 'Meniscus', 'Contact Angle', 'Capillary Rise', 'Adhesion'], proficiency: [85, 66, 64, 72, 66], weightage: 'low' },
+            'Solids & Elasticity': { score: 68, attempted: 218, accuracy: 68, concepts: ['Stress', 'Strain', 'Hooke\'s Law', 'Young\'s Modulus', 'Bulk Modulus'], proficiency: [85, 68, 65, 72, 68], weightage: 'low' },
+            'Electromagnetic Induction': { score: 72, attempted: 238, accuracy: 72, concepts: ['Faraday\'s Law', 'Lenz\'s Law', 'Self Inductance', 'Mutual Inductance', 'Transformers'], proficiency: [88, 72, 70, 75, 72], weightage: 'low' },
+            'Nuclear Physics': { score: 76, attempted: 258, accuracy: 76, concepts: ['Nuclear Structure', 'Radioactivity', 'Nuclear Reactions', 'Mass Defect', 'Binding Energy'], proficiency: [88, 76, 75, 78, 76], weightage: 'low' },
+            'Radiation': { score: 81, attempted: 278, accuracy: 81, concepts: ['Alpha Beta Gamma', 'Decay Series', 'Half Life', 'Activity', 'Dosage'], proficiency: [92, 81, 80, 82, 81], weightage: 'low' },
+            'Atomic Physics': { score: 85, attempted: 298, accuracy: 85, concepts: ['Bohr Model', 'Quantum Numbers', 'Photoelectric Effect', 'X-Rays', 'Spectra'], proficiency: [92, 85, 82, 88, 85], weightage: 'low' },
+            'Modern Physics': { score: 88, attempted: 318, accuracy: 88, concepts: ['Relativity', 'Photons', 'Matter Waves', 'Wave Particle Duality', 'Quantum Mechanics'], proficiency: [94, 88, 86, 90, 88], weightage: 'low' },
+            'Communication Systems': { score: 92, attempted: 338, accuracy: 92, concepts: ['Modulation', 'Demodulation', 'Transmission', 'Bandwidth', 'Signal Processing'], proficiency: [96, 92, 90, 94, 92], weightage: 'low' },
+            'Physics Applications': { score: 95, attempted: 358, accuracy: 95, concepts: ['Practical Applications', 'Technology', 'Engineering', 'Real World', 'Innovation'], proficiency: [98, 95, 94, 96, 95], weightage: 'low' },
+            'Inorganic Chemistry': { score: 18, attempted: 72, accuracy: 18, concepts: ['Periodic Table', 'Bonding', 'Oxidation', 'Coordination', 'Metallurgy'], proficiency: [32, 18, 12, 15, 18], weightage: 'critical' },
+            'Thermochemistry': { score: 24, attempted: 95, accuracy: 24, concepts: ['Energy Changes', 'Hess Law', 'Entropy', 'Free Energy', 'Reactions'], proficiency: [38, 24, 18, 20, 24], weightage: 'high' },
+            'Atomic Structure': { score: 31, attempted: 118, accuracy: 31, concepts: ['Electron Configuration', 'Quantum Numbers', 'Orbitals', 'Spectra', 'Bohr Model'], proficiency: [48, 31, 25, 28, 31], weightage: 'high' },
+            'Solutions': { score: 34, attempted: 128, accuracy: 34, concepts: ['Molarity', 'Solubility', 'Colligative', 'Colloidal', 'Suspensions'], proficiency: [52, 34, 28, 32, 34], weightage: 'high' },
+            'Electrochemistry': { score: 37, attempted: 138, accuracy: 37, concepts: ['Redox', 'Cells', 'Electrodes', 'Nernst Equation', 'Corrosion'], proficiency: [55, 37, 32, 35, 37], weightage: 'high' },
+            'Surface Chemistry': { score: 39, attempted: 148, accuracy: 39, concepts: ['Adsorption', 'Catalysis', 'Colloids', 'Emulsions', 'Absorption'], proficiency: [58, 39, 35, 38, 39], weightage: 'high' },
+            'Physical Chemistry': { score: 45, attempted: 168, accuracy: 45, concepts: ['Kinetics', 'Chemical Equilibrium', 'Rate Constants', 'Mechanisms', 'Reaction Order'], proficiency: [68, 45, 42, 48, 45], weightage: 'medium' },
+            'Gaseous State': { score: 48, attempted: 178, accuracy: 48, concepts: ['Gas Laws', 'Kinetic Theory', 'Real Gases', 'Pressure', 'Volume'], proficiency: [72, 48, 45, 52, 48], weightage: 'medium' },
+            'Biochemistry': { score: 52, attempted: 188, accuracy: 52, concepts: ['Proteins', 'Carbohydrates', 'Lipids', 'Enzymes', 'Metabolism'], proficiency: [75, 52, 50, 55, 52], weightage: 'medium' },
+            'Chemical Kinetics': { score: 55, attempted: 198, accuracy: 55, concepts: ['Rate Laws', 'Activation Energy', 'Catalysts', 'Mechanisms', 'Reaction Speed'], proficiency: [78, 55, 52, 58, 55], weightage: 'medium' },
+            'Equilibrium': { score: 58, attempted: 208, accuracy: 58, concepts: ['Le Chatelier', 'Constants', 'Expressions', 'Shifts', 'Dynamic Equilibrium'], proficiency: [82, 58, 55, 62, 58], weightage: 'medium' },
+            'Halogens': { score: 62, attempted: 228, accuracy: 62, concepts: ['Chlorine', 'Bromine', 'Iodine', 'Properties', 'Reactions'], proficiency: [85, 62, 60, 65, 62], weightage: 'low' },
+            'Alcohols & Ethers': { score: 65, attempted: 238, accuracy: 65, concepts: ['Preparation', 'Reactions', 'Oxidation', 'Isomerism', 'Functional Groups'], proficiency: [88, 65, 62, 68, 65], weightage: 'low' },
+            'Organic Chemistry': { score: 78, attempted: 268, accuracy: 78, concepts: ['Hydrocarbons', 'Nomenclature', 'Reactions', 'Isomerism', 'Mechanisms'], proficiency: [92, 78, 75, 82, 78], weightage: 'low' },
+            'Polymers': { score: 81, attempted: 288, accuracy: 81, concepts: ['Addition', 'Condensation', 'Monomers', 'Properties', 'Applications'], proficiency: [95, 81, 80, 85, 81], weightage: 'low' },
+            'Environmental Chemistry': { score: 84, attempted: 308, accuracy: 84, concepts: ['Pollution', 'Greenhouse', 'Ozone', 'Water', 'Waste'], proficiency: [96, 84, 82, 88, 84], weightage: 'low' },
+            'p-Block Elements': { score: 86, attempted: 318, accuracy: 86, concepts: ['Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Halogens'], proficiency: [96, 86, 84, 90, 86], weightage: 'low' },
+            's-Block Elements': { score: 89, attempted: 338, accuracy: 89, concepts: ['Alkali Metals', 'Alkaline Earth', 'Hydrides', 'Salts', 'Reactions'], proficiency: [98, 89, 88, 92, 89], weightage: 'low' },
+            'd & f Block Elements': { score: 92, attempted: 358, accuracy: 92, concepts: ['Transition Metals', 'Lanthanides', 'Actinides', 'Oxidation States', 'Complexes'], proficiency: [98, 92, 90, 94, 92], weightage: 'low' },
+            'Coordination Chemistry': { score: 96, attempted: 378, accuracy: 96, concepts: ['Ligands', 'Complexes', 'Isomerism', 'Bonding', 'Spectra'], proficiency: [99, 96, 95, 98, 96], weightage: 'low' }
+        };
+
+        const colorMap = {
+            'danger': { bg: 'bg-danger/10', border: 'border-danger/20', text: 'text-danger', tag: 'bg-danger/20 text-danger', tagText: 'Critical' },
+            'medium': { bg: 'bg-gray-500/10', border: 'border-gray-500/20', text: 'text-gray-500', tag: 'bg-gray-500/20 text-gray-500', tagText: 'Medium Weightage' },
+            'success': { bg: 'bg-success/10', border: 'border-success/20', text: 'text-success', tag: 'bg-success/20 text-success', tagText: 'Strong' }
+        };
+
+        const weightageColorMap = {
+            'critical': { bg: 'bg-danger/10', border: 'border-danger/20', text: 'text-danger', tag: 'bg-danger/20 text-danger', tagText: 'Critical' },
+            'high': { bg: 'bg-danger/10', border: 'border-danger/20', text: 'text-danger', tag: 'bg-danger/20 text-danger', tagText: 'High Weightage' },
+            'medium': { bg: 'bg-gray-500/10', border: 'border-gray-500/20', text: 'text-gray-500', tag: 'bg-gray-500/20 text-gray-500', tagText: 'Medium Weightage' },
+            'low': { bg: 'bg-success/10', border: 'border-success/20', text: 'text-success', tag: 'bg-success/20 text-success', tagText: 'Low Weightage' }
+        };
+
+        function getColorClass(score) {
+            if (score < 40) return 'danger';
+            if (score < 75) return 'medium';
+            return 'success';
+        }
+
+        function getWeightageClass(weightage) {
+            return weightageColorMap[weightage] || weightageColorMap['low'];
+        }
+
+        function getConceptColor(proficiency) {
+            if (proficiency < 40) return { dot: 'bg-danger', text: 'text-danger', shadow: 'shadow-[0_0_6px_rgba(250,98,56,0.6)]' };
+            if (proficiency < 75) return { dot: 'bg-gray-500', text: 'text-gray-500', shadow: 'shadow-[0_0_6px_rgba(107,114,128,0.6)]' };
+            return { dot: 'bg-success', text: 'text-success', shadow: 'shadow-[0_0_6px_rgba(11,218,94,0.6)]' };
+        }
+
+        function openBottomSheet(topicName) {
+            const data = topicData[topicName];
+            if (!data) return;
+
+            document.getElementById('topicTitle').textContent = topicName;
+            document.getElementById('scoreValue').textContent = data.score + '%';
+
+            const weightageClass = getWeightageClass(data.weightage);
+            const tagEl = document.getElementById('weightageTag');
+            tagEl.textContent = weightageClass.tagText;
+            tagEl.className = `px-2 py-0.5 rounded-md ${weightageClass.tag} text-[9px] font-extrabold uppercase tracking-wider`;
+
+            const colorClass = getColorClass(data.score);
+            const colors = colorMap[colorClass];
+            const scoreBox = document.getElementById('scoreBox');
+            scoreBox.className = `h-14 w-14 rounded-2xl ${colors.bg} border ${colors.border} flex items-center justify-center`;
+            document.getElementById('scoreValue').className = `text-xl font-black ${colors.text} tracking-tighter`;
+
+            document.getElementById('attemptedValue').innerHTML = `${data.attempted} <span class="text-[10px] font-semibold text-gray-400">Qs</span>`;
+            document.getElementById('accuracyValue').textContent = data.accuracy + '%';
+
+            const conceptsList = document.getElementById('conceptsList');
+            conceptsList.innerHTML = data.concepts.map((concept, idx) => {
+                const prof = data.proficiency[idx];
+                const color = getConceptColor(prof);
+                return `<div class="flex items-center justify-between py-2 px-3 rounded-xl bg-gray-100/50 dark:bg-gray-800/20 border border-gray-200 dark:border-gray-800/40"><div class="flex items-center gap-2.5"><div class="w-1.5 h-1.5 rounded-full ${color.dot} ${color.shadow}"></div><span class="text-xs font-semibold text-gray-700 dark:text-gray-300">${concept}</span></div><span class="text-xs font-bold ${color.text}">${prof}%</span></div>`;
+            }).join('');
+
+            const practiceCount = Math.floor(Math.random() * 31) + 10;
+            document.getElementById('practiceText').textContent = `Practice ${practiceCount} High Yield Questions`;
+
+            document.getElementById('bottomSheetContainer').classList.add('bottom-sheet-visible');
+        }
+
+        function closeBottomSheet() {
+            document.getElementById('bottomSheetContainer').classList.remove('bottom-sheet-visible');
+        }
+
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function () {
+                const topic = this.dataset.topic;
+                openBottomSheet(topic);
+            });
+        });
+
+        document.getElementById('bottomSheetOverlay').addEventListener('click', closeBottomSheet);
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeBottomSheet();
+        });
+
+        // Filter functions
+        let currentCategory = null;
+
+        function filterByCategory(category) {
+            const allCards = document.querySelectorAll('.topic-card');
+            const statCards = document.querySelectorAll('.filter-stat-card');
+
+            if (currentCategory === category) {
+                currentCategory = null;
+                statCards.forEach(card => {
+                    card.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-background-dark');
+                });
+                allCards.forEach(card => {
+                    card.style.display = '';
+                });
+                return;
+            }
+
+            currentCategory = category;
+
+            statCards.forEach(card => {
+                card.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-background-dark');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('ring-2', 'ring-offset-2', 'ring-offset-background-dark');
+
+            allCards.forEach(card => {
+                const score = parseInt(card.dataset.score);
+                let shouldShow = false;
+
+                if (category === 'weak' && score < 40) {
+                    shouldShow = true;
+                } else if (category === 'mid' && score >= 40 && score < 75) {
+                    shouldShow = true;
+                } else if (category === 'strong' && score >= 75) {
+                    shouldShow = true;
+                }
+
+                card.style.display = shouldShow ? '' : 'none';
+            });
+        }
+
+        window.addEventListener('load', function () {
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.style.display = '';
+            });
+        });
+
+        function openFilterSheet() {
+            document.getElementById('filterSheetContainer').classList.add('bottom-sheet-visible');
+        }
+
+        function closeFilterSheet() {
+            document.getElementById('filterSheetContainer').classList.remove('bottom-sheet-visible');
+        }
+
+        function switchFilterTab(tab) {
+            const dateTab = document.getElementById('dateFilterTab');
+            const testsTab = document.getElementById('testsFilterTab');
+            const btns = document.querySelectorAll('.filter-tab-btn');
+
+            btns.forEach(btn => btn.classList.remove('bg-white', 'dark:bg-gray-700', 'shadow-md', 'text-gray-900', 'dark:text-white'));
+            btns.forEach(btn => btn.classList.add('text-gray-400'));
+
+            if (tab === 'date') {
+                dateTab.classList.remove('hidden');
+                testsTab.classList.add('hidden');
+                document.querySelector('[data-tab="date"]').classList.remove('text-gray-400');
+                document.querySelector('[data-tab="date"]').classList.add('bg-white', 'dark:bg-gray-700', 'shadow-md', 'text-gray-900', 'dark:text-white');
+            } else {
+                dateTab.classList.add('hidden');
+                testsTab.classList.remove('hidden');
+                document.querySelector('[data-tab="tests"]').classList.remove('text-gray-400');
+                document.querySelector('[data-tab="tests"]').classList.add('bg-white', 'dark:bg-gray-700', 'shadow-md', 'text-gray-900', 'dark:text-white');
+            }
+        }
+
+        function setDateRange(days) {
+            const endDate = new Date();
+            const startDate = new Date(endDate.getTime() - days * 24 * 60 * 60 * 1000);
+
+            document.getElementById('startDate').value = formatDate(startDate);
+            document.getElementById('endDate').value = formatDate(endDate);
+        }
+
+        function formatDate(date) {
+            const options = { day: '2-digit', month: 'short', year: 'numeric' };
+            return date.toLocaleDateString('en-GB', options).replace(',', '');
+        }
+
+        function resetFilters() {
+            document.getElementById('startDate').value = '01 Oct 2024';
+            document.getElementById('endDate').value = '31 Oct 2024';
+
+            const checkboxes = document.querySelectorAll('.test-checkbox');
+            checkboxes.forEach((cb, idx) => {
+                cb.checked = idx < 2;
+            });
+        }
+
+        function toggleAllTests() {
+            const checkboxes = document.querySelectorAll('.test-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            checkboxes.forEach(cb => cb.checked = !allChecked);
+        }
+
+        function applyFilters() {
+            closeFilterSheet();
+        }
+
+        document.getElementById('filterSheetOverlay').addEventListener('click', closeFilterSheet);
+    </script>
+
+</body>
+
+</html>
